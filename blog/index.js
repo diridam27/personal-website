@@ -7,6 +7,21 @@ let postName = "404"; //în cazul în care nu se primește, din ceva motiv, nume
 const romans = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"]; //cifrele romane în ordine
 const checkromans = ["VIII", "VII", "VI", "IV", "XII", "IX", "XI", "III", "II", "I", "V", "X"]; //cifrele romane în ordinea în care ar trebui verificate pentru a nu înlocui, de exemplu, VII cu 5II
 
+const locumtenens = {
+    "&&list":"{}[]()*<>#\\",
+    "{":"oa",
+    "}":"ca",
+    "[":"od",
+    "]":"cd",
+    "(":"op",
+    ")":"cp",
+    "*":"as",
+    "<":"lt",
+    ">":"gt",
+    "#":"dz",
+    "\\":"bs"
+}
+
 let elatie = {
     "duminică": {
         "simbol":"☉",
@@ -148,6 +163,14 @@ function parse()
     }
     
     randuri = randuri.slice(1);
+    for(let i = 0; i < locumtenens["&&list"].length; i++)
+    {
+        console.log("PULAMARE")
+        for(let j = 0; j < randuri.length; j++)
+        {
+            randuri[j] = randuri[j].replaceAll(`\${locumtenens["&&list"][i]}`, `&&${locumtenens[locumtenens["&&list"][i]]}`);
+        }
+    }
     corpus.innerHTML = "Se procesează textul";
     for(let i = 0; i < randuri.length; i++)
     {
@@ -237,6 +260,13 @@ function parse()
             randuri[i] = `${randuri[i].split("[")[0]} <a href=${randuri[i].split("[")[1].split(")")[0].split("](")[1]}>${randuri[i].split("[")[1].split(")")[0].split("](")[0]}</a> ${randuri[i].split("[")[1].split(")")[1]}`;
         }
     }
+    for(let i = 0; i < locumtenens["&&list"].length; i++)
+    {
+        for(let j = 0; j < randuri.length; j++)
+        {
+            randuri[j] = randuri[j].replaceAll(`&&${locumtenens[locumtenens["&&list"][i]]}`, locumtenens["&&list"][i]);
+        }
+    }
     //ro/en
     if(randuri.join("").replace("<ro>", "").includes("</ro><en>"))
     {
@@ -256,6 +286,7 @@ function parse()
         langButton.innerHTML = "";
         corpus.innerHTML = randuri.join("<br>");
     }
+
     langg();
 }
 //schimb limba afișată în corpus

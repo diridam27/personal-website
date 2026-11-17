@@ -108,5 +108,7 @@ h2 {
     .buton {
         font-size:3vh;
     }
-    
+    #side {
+        display: block;
+    }
 }
