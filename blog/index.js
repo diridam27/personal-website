@@ -92,6 +92,7 @@ let switched = true; //booleană în care verificăm dacă am trecut deja la cea
 let ziuadeazi;   //data de azi în format Date()
 let ziulica;     //data postării în format Date()
 let papiotaData; //data scrisă în format 31XII09
+let culori;      //culori luate din culori.json
 
 // ia toate tagurile definite într-un fișier json. Avem "en", "ro" și "color"
 window.onload = function() {
@@ -99,6 +100,12 @@ window.onload = function() {
     .then(r=>r.text())
     .then(tagsText => {
         tags = JSON.parse(tagsText);
+        console.log(tags);
+    })
+    fetch("./culori.json")
+    .then(r=>r.text())
+    .then(tagsText => {
+        culori = JSON.parse(tagsText);
         console.log(tags);
     })
     postName = getParameterByName('p', window.location.href);
