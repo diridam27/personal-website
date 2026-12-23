@@ -1,5 +1,6 @@
 const corpus = document.getElementById('corpus');         //divul principal în care se află conținutul unei postări
 const langButton = document.getElementById('langButton'); //butonul de schibmat limba
+const stil = document.getElementById('stil');
 
 const sidechicks = document.getElementById('side'); //sidebad
 let postName = "404"; //în cazul în care nu se primește, din ceva motiv, numele postării, dă fallback la 404
@@ -109,8 +110,8 @@ window.onload = function() {
         console.log(tags);
     })
     postName = getParameterByName('p', window.location.href);
-    fetch(`https://raw.githubusercontent.com/diridam27/postari/refs/heads/main/${postName}.txt`)
-    //fetch("test.txt")
+    //fetch(`https://raw.githubusercontent.com/diridam27/postari/refs/heads/main/${postName}.txt`)
+    fetch("test.txt")
     .then(r=>r.text())
     .then(text => {
         randuri = text.split("\n");
@@ -152,7 +153,7 @@ function getTimestamp(ataData)
 }
 
 // parser de markdown
-function parse()
+async function parse()
 {
     hatnote.chapeau = randuri[0].includes(" chap ") ? randuri[0].split(" chap ")[1] : " ";
     ziuadeazi = new Date();
@@ -175,7 +176,7 @@ function parse()
         console.log("PULAMARE")
         for(let j = 0; j < randuri.length; j++)
         {
-            randuri[j] = randuri[j].replaceAll(`\${locumtenens["&&list"][i]}`, `&&${locumtenens[locumtenens["&&list"][i]]}`);
+            randuri[j] = randuri[j].replaceAll(`&${locumtenens["&&list"][i]}`, `&&${locumtenens[locumtenens["&&list"][i]]}`);
         }
     }
     corpus.innerHTML = "Se procesează textul";
@@ -231,7 +232,7 @@ function parse()
         {
             randuri[i] = randuri[i].replace(
                 "`", 
-                open[3] ? "<span style=\"font-family:monospace;background-color:#aaa;border-radius:2px\">" : "</span>"
+                open[3] ? "<span style=\"font-family:monospace;background-color:#444;border-radius:2px;border: 2px solid #444\">" : "</span>"
             );
             open[3] = !open[3];
         }
@@ -249,6 +250,8 @@ function parse()
         {
             randuri[i] = randuri[i].replace(`${tag[j]}`, `<p style="font-size:1vh; padding: 1vh; width:max-content; background-color:${tags[tag[j]].color}; border: 1px solid white">${tags[tag[j]].en}</p>`);
         }*/ 
+        //Wikipedia
+        await wikipedia(i);
         //hyperlink
         if(randuri[i].startsWith("![") && randuri[i].includes("](") && randuri[i][randuri[i].length - 1] == ")")
         {
@@ -312,4 +315,18 @@ function langg()
     {
         corpus.innerHTML = `<div id="chapeau">${hatnote.chapeau}</div><br>${hatnote.date}<br><button onclick="langg()" id="langButton">[EN]</button> <a href="https://raw.githubusercontent.com/diridam27/postari/refs/heads/main/${postName}.txt">[vezi sursă]</a><br>${randuri.join("<br>")}`;
     }
+}
+
+async function wikipedia(index)
+{
+    for (const match of randuri[index].matchAll(/&rowp\[([^\]]*)\]\(([^)]*)\)/g)) {
+                await fetch(`https://ro.wikipedia.org/api/rest_v1/page/summary/${match[2]}`)
+                .then(r=>r.text())
+                .then(text => {
+                    raspuns = JSON.parse(text);console.log(raspuns);
+                    randuri[index] = randuri[index].replace(/&rowp\[([^\]]*)\]\(([^)]*)\)/, `<span><img src="wikicon.png" alt=""></span><a id="${match[2]}-link" href="https://ro.wikipedia.org/wiki/${match[2]}")">${match[1]}</a><div style="display:none; padding:13px; position:absolute; background-color:black; border: 2px solid white" id="${match[2]}-tooltip"><h1>${raspuns.title}</h1><p>${raspuns.extract}</p></div>`);
+                    stil.innerHTML = stil.innerHTML + `#${match[2]}-link:hover + #${match[2]}-tooltip, #${match[2]}-tooltip:hover {display:block !important}`
+                    console.log(match[2])
+                })
+            }
 }

@@ -19,6 +19,9 @@
     border: #ff0080 4px solid;
     height: 14vh;
 }
+a {
+    color: #bbf;
+}
 #butoane {
     justify-content: space-between;
     margin-top: 6vh;
@@ -49,11 +52,6 @@ li::marker {
   content: "★ "
 }
 
-
-
-p {
-    font-size: 2vw;
-}
 h2 {
     font-size: 3.5vh;
 }
