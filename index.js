@@ -136,7 +136,7 @@ function cuprinde()
 {
     for(let i = 0; i <= cuprins.length - 1; i++)
     {
-        sidechicks.innerHTML = sidechicks.innerHTML + `<a href="/blog?p=${cuprins[i]}">${cuprins[i]}</a><hr>`;
+        sidechicks.innerHTML = sidechicks.innerHTML + `<a href="/?p=${cuprins[i]}">${cuprins[i]}</a><hr>`;
     }
 }
 //transformă data data din fișier în element html cu timestamp relativ și absolut
