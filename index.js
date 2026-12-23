@@ -110,8 +110,8 @@ window.onload = function() {
         console.log(tags);
     })
     postName = getParameterByName('p', window.location.href);
-    //fetch(`https://raw.githubusercontent.com/diridam27/postari/refs/heads/main/${postName}.txt`)
-    fetch("test.txt")
+    fetch(`https://raw.githubusercontent.com/diridam27/postari/refs/heads/main/${postName}.txt`)
+    //fetch("test.txt")
     .then(r=>r.text())
     .then(text => {
         randuri = text.split("\n");
