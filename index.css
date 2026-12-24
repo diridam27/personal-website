@@ -118,6 +118,9 @@ h2 {
     #butoane {
         display: none;
     }
+    .embedimage{
+        width: 90%;
+    }
 }
  @media (min-width: 1000px) {
     #bar {
@@ -157,5 +160,8 @@ h2 {
     #butoanemobile {
         height: 64px;
         display: none;
+    }
+    .embedimage{
+        width: 20vw;
     }
 }
