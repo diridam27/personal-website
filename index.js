@@ -1,6 +1,7 @@
 const corpus = document.getElementById('corpus');         //divul principal în care se află conținutul unei postări
 const langButton = document.getElementById('langButton'); //butonul de schibmat limba
 const stil = document.getElementById('stil');
+let cuprinsul = document.getElementById('side');
 
 const sidechicks = document.getElementById('side'); //sidebad
 let postName = "404"; //în cazul în care nu se primește, din ceva motiv, numele postării, dă fallback la 404
@@ -68,6 +69,10 @@ function getDate(datein)
         datein = datein.replace(checkromans[i], `-${romans.indexOf(checkromans[i])}-`)
     }
     return `${datein.slice(0, datein.length - 2)}20${datein.slice(datein.length - 2)}`
+}
+
+function cuprins()
+{
 }
 
 //nu mai am idee de unde am copiat cacatul ăsta, dar ceva trebuie să facă

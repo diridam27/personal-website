@@ -86,11 +86,13 @@ h2 {
 }
 #side {
     display: none;
-    width: 30vw;
+    width: 100%;
     border: 4px solid #d012dd;
     align-items: center;
     text-align: center;
     height: 120vh;
+    position: absolute;
+    background-color: #000;
 }
 .sidechick {
     text-decoration: none;
@@ -130,6 +132,9 @@ h2 {
     }
     #side {
         display: block;
+        background: none;
+        position: relative;
+        width: 30vw;
     }
     #logo{
         margin:none;
