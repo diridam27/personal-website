@@ -79,6 +79,7 @@ h2 {
     height: 14vh;
 }
 #side {
+    display: none;
     width: 30vw;
     border: 4px solid #d012dd;
     align-items: center;
