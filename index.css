@@ -15,16 +15,12 @@
     padding: 10px;
     padding-bottom: 20px;
     background-color: #000;
-    display: flex;
+    display: block;
     border: #ff0080 4px solid;
-    height: 14vh;
+    height: auto;
 }
 a {
     color: #bbf;
-}
-#butoane {
-    justify-content: space-between;
-    margin-top: 6vh;
 }
 body {
     background: url('/ass/tile.png') center center repeat;
@@ -37,7 +33,7 @@ button {
     color:white;
 }
 #corpus {
-    width: max-content;
+    width: 100%;
     height: max-content;
     background-color: black;
     border: 2px white solid;
@@ -45,7 +41,6 @@ button {
     border-radius: 1.5vh;
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
-    margin-left: 2vw;
     margin-top: 2vh;
 }
 li::marker {
@@ -64,6 +59,16 @@ h2 {
     padding-left: 12px;
     padding-right: 12px;
     margin: 10px;
+    font-size: 3.7vw;
+}
+.butonmobil {
+    border-radius: 3px;
+    color: white;
+    text-decoration: none;
+    background: linear-gradient(#ff0080, #f153ff);
+    border: #f153ff 2px solid;
+    margin: 10px;
+    height: 64px;
 }
 .buton:hover {
 	background: linear-gradient(#d012dd, #dd0050);
@@ -73,10 +78,11 @@ h2 {
     display: flex;
 }
 .blinkie {
-    height: 30px;
+    height: 60px;
 }
 #logo {
     height: 14vh;
+    margin-bottom: 20px;
 }
 #side {
     display: none;
@@ -92,22 +98,59 @@ h2 {
     margin: auto;
     margin-bottom: 2vh;
 }
+
 .sidechick:hover {
     text-decoration: underline;
 }
- @media (min-width: 600px) {
+@media (max-width: 1000px) {
+    *{
+        font-size: 40px;
+    }
+    h1{
+        font-size: 72px;
+    }
+    #butoanemobile {
+        display:flex;
+        justify-content: space-around;
+    }
+    #butoane {
+        display: none;
+    }
+}
+ @media (min-width: 1000px) {
     #bar {
-        justify-content: space-between;
-        padding: 10px;
-        padding-bottom: 20px;
-        background-color: #000;
-        border: #ff0080 4px solid;
-        height: 14vh;
+        display: flex;
     }
     .buton {
         font-size:3vh;
     }
+    #butoane {
+        margin-top: 6vh;
+        display: block;
+    }
     #side {
         display: block;
+    }
+    #logo{
+        margin:none;
+    }
+    #corpus {
+        width: max-content;
+        height: max-content;
+        background-color: black;
+        border: 2px white solid;
+        padding: 3vw;
+        border-radius: 1.5vh;
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+        margin-left: 2vw;
+        margin-top: 2vh;
+    }
+    .blinkie {
+        height: 30px;
+    }
+    #butoanemobile {
+        height: 64px;
+        display: none;
     }
 }
