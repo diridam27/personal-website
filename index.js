@@ -2,6 +2,7 @@ const corpus = document.getElementById('corpus');         //divul principal în 
 const langButton = document.getElementById('langButton'); //butonul de schibmat limba
 const stil = document.getElementById('stil');
 
+const delay = ms => new Promise(res => setTimeout(res, ms));
 const sidechicks = document.getElementById('side'); //sidebad
 let postName = "404"; //în cazul în care nu se primește, din ceva motiv, numele postării, dă fallback la 404
 
@@ -68,6 +69,20 @@ function getDate(datein)
         datein = datein.replace(checkromans[i], `-${romans.indexOf(checkromans[i])}-`)
     }
     return `${datein.slice(0, datein.length - 2)}20${datein.slice(datein.length - 2)}`
+}
+
+function cuprins()
+{
+}
+
+async function discord()
+{
+    navigator.clipboard.writeText('diridam27');
+    document.getElementById('imaginediscord').src = "ass/copied.png";
+    document.getElementById('butondiscord').innerHTML = "copiat!";
+    await delay(500);
+    document.getElementById('imaginediscord').src = "ass/discordicon.png";
+    document.getElementById('butondiscord').innerHTML = "discord";
 }
 
 //nu mai am idee de unde am copiat cacatul ăsta, dar ceva trebuie să facă
@@ -255,7 +270,7 @@ async function parse()
         //hyperlink
         if(randuri[i].startsWith("![") && randuri[i].includes("](") && randuri[i][randuri[i].length - 1] == ")")
         {
-            randuri[i] = "<a href=\"" + randuri[i].split("](")[1].split("]")[0].split(")")[0] + "\"><img style=\"width:20vw\" src=\"" + randuri[i].split("](")[1].split("]")[0].split(")")[0] + "\" alt=\"" + randuri[i].split("](")[0].split("![")[1] + "\"></a>";
+            randuri[i] = "<a href=\"" + randuri[i].split("](")[1].split("]")[0].split(")")[0] + "\"><img class=\"embedimage\" src=\"" + randuri[i].split("](")[1].split("]")[0].split(")")[0] + "\" alt=\"" + randuri[i].split("](")[0].split("![")[1] + "\"></a>";
         }
         while
         (
