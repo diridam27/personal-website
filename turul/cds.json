@@ -834,5 +834,16 @@
         "filename": "2f2py.mp3",
         "title": "No Folk Music, no Kashai",
         "artist": "DJ Phantom"
+    },
+    "bmamc": {
+        "coords": {
+            "x1": 12,
+            "y1": 2078,
+            "x2": 190,
+            "y2": 2244
+        },
+        "filename": "Mitski - First Love _ Late Spring (mp3cut.net).mp3",
+        "title": "First Love, Late Spring",
+        "artist": "Mitski"
     }
 }
